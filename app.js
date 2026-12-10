@@ -18,7 +18,7 @@ function updateCount(){$("#count").textContent=Object.values(cart).reduce((a,n)=
 function draw(){
  const list=data.filter(p=>(cat==="Все"||p[2]===cat)&&p.join(" ").toLowerCase().includes(q.toLowerCase()));
  $("#results").textContent="Найдено: "+list.length+" · демонстрационный каталог";
- $("#products").innerHTML=list.map(p=>'<article class="product"><div class="pic">'+p[4]+'</div><small>'+p[0]+' · '+p[2]+'</small><h3>'+p[1]+'</h3><strong>'+p[3]+'</strong><button data-sku="'+p[0]+'">Добавить в заявку</button></article>').join("")||"Ничего не найдено";
+ $("#products").innerHTML=list.map(p=>'<article class="product"><div class="pic">'+p[4]+'</div><small>'+p[0]+' · '+p[2]+'</small><h3>'+p[1]+'</h3><strong>'+p[3]+'</strong><button data-sku="'+p[0]+'">Добавить в заявку</button><button type="button" class="feedback-product-button" data-feedback-open="Товар: '+p[1]+' ('+p[0]+')">Замечание по товару</button></article>').join("")||"Ничего не найдено";
  document.querySelectorAll("[data-sku]").forEach(b=>b.onclick=()=>{cart[b.dataset.sku]=(cart[b.dataset.sku]||0)+1;saveCart();b.textContent="Добавлено ✓";setTimeout(()=>b.textContent="Добавить в заявку",1000)});
 }
 function renderCart(){
