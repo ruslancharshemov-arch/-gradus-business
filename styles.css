@@ -60,3 +60,6 @@ nav a:last-child{color:#fff;font-weight:bold;border-bottom:2px solid #ff3540}
 .feedback-section-button,.feedback-product-button{margin:8px 0;padding:9px 12px;background:#eef3f8;border:1px solid #9db2c7;border-radius:6px;color:#123b66;font-weight:700;cursor:pointer}
 .feedback-product-button{width:100%;margin-top:8px}
 @media(max-width:520px){.feedback-dialog{padding:19px}.feedback-float{right:12px;bottom:12px}.feedback-actions>*{width:100%}}
+
+/* Live catalog image and description */
+.product .pic{overflow:hidden}.product .pic img{width:100%;height:100%;object-fit:contain}.product-description{font-size:13px;line-height:1.45;color:#637282;display:-webkit-box;-webkit-line-clamp:4;-webkit-box-orient:vertical;overflow:hidden}
