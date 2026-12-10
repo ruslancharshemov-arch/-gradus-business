@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>ГРАДУС БИЗНЕСА — согласование сайта</title>
+<style>
+:root{--blue:#123b66;--red:#d9343a;--ink:#1e293b;--muted:#64748b;--line:#dbe3ec}
+*{box-sizing:border-box}body{margin:0;background:#f3f6fa;color:var(--ink);font:16px/1.5 Arial,sans-serif}
+main{max-width:850px;margin:28px auto;padding:0 16px}.hero{background:linear-gradient(120deg,#123b66,#245d91);color:white;padding:28px;border-radius:18px}
+h1{margin:0 0 8px;font-size:28px}.hero p{margin:0;color:#e5edf6}.panel{background:white;margin:16px 0;padding:22px;border:1px solid var(--line);border-radius:16px}
+h2{font-size:20px;margin:0 0 14px;color:var(--blue)}h3{margin:8px 0;color:var(--ink)}
+.site{padding:14px;border:1px solid var(--line);border-radius:12px;margin:12px 0}.site a{color:#1762a5;overflow-wrap:anywhere}
+.options{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:10px}
+label.check{display:flex;gap:9px;align-items:flex-start;padding:9px;border:1px solid #e5eaf0;border-radius:9px}
+input[type=checkbox],input[type=radio]{margin-top:4px;accent-color:var(--red);transform:scale(1.15)}
+textarea,input[type=text]{width:100%;padding:12px;border:1px solid #cbd5e1;border-radius:9px;font:inherit}
+textarea{min-height:85px;resize:vertical}.field{margin:12px 0}.muted{color:var(--muted);font-size:14px}
+button{border:0;border-radius:10px;padding:14px 18px;font-weight:bold;font-size:16px;cursor:pointer}
+.primary{background:var(--red);color:white}.secondary{background:#e8eef5;color:var(--blue)}
+.actions{display:flex;flex-wrap:wrap;gap:10px}.notice{padding:12px;background:#fff7e8;border-radius:9px;color:#76531b}
+</style></head>
+<body><main>
+<header class="hero"><h1>ГРАДУС БИЗНЕСА</h1><p>Согласование дизайна и функциональности сайта</p><p style="margin-top:12px">Пожалуйста, отметьте подходящие варианты и нажмите «Скопировать ответы». Затем отправьте скопированный текст нам в сообщении.</p></header>
+<form id="brief">
+<section class="panel"><h2>1. Сайты-примеры — что берём за основу?</h2>
+<div class="site"><h3>Ресторан Комплект</h3><a href="https://r-komplekt.ru/" target="_blank" rel="noopener">https://r-komplekt.ru/</a><div class="options">
+<label class="check"><input type="checkbox" name="ref1" value="Общий внешний вид">Общий внешний вид</label><label class="check"><input type="checkbox" name="ref1" value="Структура каталога">Структура каталога</label><label class="check"><input type="checkbox" name="ref1" value="Карточки товаров">Карточки товаров</label><label class="check"><input type="checkbox" name="ref1" value="Навигация и меню">Навигация и меню</label></div></div>
+<div class="site"><h3>Урал Март</h3><a href="https://www.ural-mart.ru/" target="_blank" rel="noopener">https://www.ural-mart.ru/</a><div class="options">
+<label class="check"><input type="checkbox" name="ref2" value="Оформление каталога">Оформление каталога</label><label class="check"><input type="checkbox" name="ref2" value="Информация о товарах">Информация о товарах</label><label class="check"><input type="checkbox" name="ref2" value="Поиск и фильтры">Поиск и фильтры</label><label class="check"><input type="checkbox" name="ref2" value="Корзина и заказ">Корзина и заказ</label></div></div>
+<div class="site"><h3>ТДО</h3><a href="https://tdo.ru/" target="_blank" rel="noopener">https://tdo.ru/</a><div class="options">
+<label class="check"><input type="checkbox" name="ref3" value="Структура разделов">Структура разделов</label><label class="check"><input type="checkbox" name="ref3" value="Представление ассортимента">Представление ассортимента</label><label class="check"><input type="checkbox" name="ref3" value="Описание оборудования">Описание оборудования</label><label class="check"><input type="checkbox" name="ref3" value="Общая концепция">Общая концепция</label></div></div>
+</section>
+<section class="panel"><h2>2. Какой подход выбираем?</h2><div class="options">
+<label class="check"><input type="radio" name="style" value="Взять за основу Ресторан Комплект">Взять за основу «Ресторан Комплект»</label>
+<label class="check"><input type="radio" name="style" value="Взять за основу Урал Март">Взять за основу «Урал Март»</label>
+<label class="check"><input type="radio" name="style" value="Взять за основу ТДО">Взять за основу «ТДО»</label>
+<label class="check"><input type="radio" name="style" value="Объединить лучшие решения всех трёх сайтов">Объединить лучшие решения всех трёх</label>
+<label class="check"><input type="radio" name="style" value="Сделать уникальный дизайн">Сделать уникальный дизайн</label></div></section>
+<section class="panel"><h2>3. Каталог оборудования</h2><div class="options">
+<label class="check"><input type="checkbox" name="catalog" value="Холодильное оборудование">Холодильное оборудование</label><label class="check"><input type="checkbox" name="catalog" value="Морозильное оборудование">Морозильное оборудование</label><label class="check"><input type="checkbox" name="catalog" value="Тепловое оборудование">Тепловое оборудование</label><label class="check"><input type="checkbox" name="catalog" value="Пекарское оборудование">Пекарское оборудование</label><label class="check"><input type="checkbox" name="catalog" value="Нейтральное оборудование">Нейтральное оборудование</label><label class="check"><input type="checkbox" name="catalog" value="Другое оборудование">Другое оборудование</label></div><div class="field"><label>Другие категории / уточнения</label><input type="text" name="catalogOther"></div></section>
+<section class="panel"><h2>4. Функции сайта</h2><div class="options">
+<label class="check"><input type="checkbox" name="features" value="Поиск оборудования">Поиск оборудования</label><label class="check"><input type="checkbox" name="features" value="Фильтры по характеристикам">Фильтры по характеристикам</label><label class="check"><input type="checkbox" name="features" value="Корзина">Корзина</label><label class="check"><input type="checkbox" name="features" value="Форма заявки">Форма заявки</label><label class="check"><input type="checkbox" name="features" value="Заказ обратного звонка">Заказ обратного звонка</label><label class="check"><input type="checkbox" name="features" value="Связь через мессенджеры">Связь через мессенджеры</label><label class="check"><input type="checkbox" name="features" value="Личный кабинет">Личный кабинет</label></div></section>
+<section class="panel"><h2>5. Как показывать цены?</h2><div class="options"><label class="check"><input type="radio" name="prices" value="Показывать цены на сайте">Показывать цены на сайте</label><label class="check"><input type="radio" name="prices" value="Цена по запросу">«Цена по запросу»</label><label class="check"><input type="radio" name="prices" value="Смешанный вариант">Смешанный вариант</label></div></section>
+<section class="panel"><h2>6. Цвета и оформление</h2><div class="options">
+<label class="check"><input type="checkbox" name="colors" value="Синий">Синий</label><label class="check"><input type="checkbox" name="colors" value="Серый">Серый</label><label class="check"><input type="checkbox" name="colors" value="Красный">Красный</label><label class="check"><input type="checkbox" name="colors" value="Белый">Белый</label><label class="check"><input type="checkbox" name="colors" value="Предложить другую гамму">Предложить другую гамму</label></div><div class="field"><label>Пожелания по цветам</label><input type="text" name="colorsOther"></div></section>
+<section class="panel"><h2>7. Дополнительные пожелания</h2><div class="field"><textarea name="notes" placeholder="Напишите, что обязательно должно быть на сайте, что изменить или добавить..."></textarea></div><div class="field"><label>Имя заказчика (необязательно)</label><input type="text" name="client"></div></section>
+<section class="panel"><div class="notice">После нажатия кнопки ответы сформируются в текст. Отправка автоматически на сервер не выполняется — скопируйте результат и пришлите его нам в мессенджере.</div><div class="actions" style="margin-top:16px"><button class="primary" type="button" id="copy">Скопировать ответы</button><button class="secondary" type="reset">Очистить форму</button></div><p id="status" class="muted" aria-live="polite"></p><textarea id="result" readonly placeholder="Здесь появятся отмеченные ответы..." style="margin-top:12px"></textarea></section>
+</form></main>
+<script>
+const form=document.getElementById('brief'),result=document.getElementById('result'),status=document.getElementById('status');
+function build(){const fd=new FormData(form),lines=['ГРАДУС БИЗНЕСА — ответы заказчика',''];
+const groups=[['Сайт-пример 1 (Ресторан Комплект)','ref1'],['Сайт-пример 2 (Урал Март)','ref2'],['Сайт-пример 3 (ТДО)','ref3'],['Каталог оборудования','catalog'],['Функции сайта','features'],['Цвета','colors']];
+for(const [title,key] of groups){const vals=fd.getAll(key);lines.push(title+': '+(vals.length?vals.join(', '):'не выбрано'))}
+for(const [title,key] of [['Выбранный подход','style'],['Цены','prices']])lines.push(title+': '+(fd.get(key)||'не выбрано'));
+for(const [title,key] of [['Другие категории','catalogOther'],['Пожелания по цветам','colorsOther'],['Дополнительные пожелания','notes'],['Заказчик','client']])lines.push(title+': '+(fd.get(key)||'—'));
+return lines.join('\n')}
+document.getElementById('copy').addEventListener('click',async()=>{result.value=build();try{await navigator.clipboard.writeText(result.value);status.textContent='Ответы скопированы. Теперь вставьте их в сообщение и отправьте.'}catch(e){result.focus();result.select();status.textContent='Выделите текст ниже и скопируйте его вручную.'}});
+form.addEventListener('reset',()=>{result.value='';status.textContent=''});
+</script></body></html>
