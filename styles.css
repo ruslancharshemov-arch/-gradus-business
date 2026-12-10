@@ -41,3 +41,22 @@ nav a:last-child{color:#fff;font-weight:bold;border-bottom:2px solid #ff3540}
 .feedback-link{display:inline-flex;align-items:center;margin:14px 0 0 16px;padding:12px 16px;border:1px solid #ff3540;border-radius:8px;color:#fff;font-weight:700;text-decoration:none;background:#123b60}
 .feedback-link:hover{background:#d9343a;color:#fff}
 @media(max-width:520px){.feedback-link{margin:12px 0 0;display:flex;width:max-content;max-width:100%}}
+
+/* On-page client feedback */
+.feedback-modal{display:none;position:fixed;z-index:10000;inset:0;background:#06182dcc;align-items:center;justify-content:center;padding:16px}
+.feedback-modal.show{display:flex}
+.feedback-dialog{position:relative;width:min(560px,100%);max-height:92vh;overflow:auto;background:#fff;border-radius:14px;padding:24px;box-shadow:0 20px 70px #0005}
+.feedback-dialog h2{margin:4px 36px 8px 0;font-size:25px}
+.feedback-dialog label{display:block;margin:15px 0 7px;color:#123b66;font-size:13px;letter-spacing:.2px}
+.feedback-dialog textarea{width:100%;min-height:120px;border:1px solid #cbd5e1;border-radius:8px;padding:12px;font:inherit}
+.feedback-dialog input[type=file]{width:100%;padding:10px;border:1px dashed #9aabba;border-radius:8px}
+.feedback-context{margin:0;color:#d9343a;font-weight:700}
+.feedback-muted{font-size:13px;color:#64748b;margin:8px 0}
+.feedback-actions{display:flex;flex-wrap:wrap;gap:10px;margin-top:18px}
+.feedback-actions .red{cursor:pointer}
+.feedback-secondary{padding:12px 18px;border:1px solid #cbd5e1;border-radius:5px;background:#eef2f6;color:#123b66;font-weight:700}
+.feedback-close{position:absolute;right:14px;top:10px;border:0;background:none;font-size:30px;color:#64748b}
+.feedback-float{position:fixed;z-index:999;right:18px;bottom:18px;padding:14px 18px;background:#d9343a;color:#fff;border:0;border-radius:30px;font-weight:700;box-shadow:0 5px 20px #0004}
+.feedback-section-button,.feedback-product-button{margin:8px 0;padding:9px 12px;background:#eef3f8;border:1px solid #9db2c7;border-radius:6px;color:#123b66;font-weight:700;cursor:pointer}
+.feedback-product-button{width:100%;margin-top:8px}
+@media(max-width:520px){.feedback-dialog{padding:19px}.feedback-float{right:12px;bottom:12px}.feedback-actions>*{width:100%}}
