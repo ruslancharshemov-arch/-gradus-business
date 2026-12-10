@@ -36,3 +36,8 @@ nav .wrap{justify-content:space-between}
 /* Customer review and demo catalog note */
 .catalog-note{margin:10px 0 22px;padding:12px 15px;background:#fff7e8;border-left:3px solid #d83b3b;color:#6d542c;font-size:14px;line-height:1.5}
 nav a:last-child{color:#fff;font-weight:bold;border-bottom:2px solid #ff3540}
+
+/* Clear client feedback link on the homepage */
+.feedback-link{display:inline-flex;align-items:center;margin:14px 0 0 16px;padding:12px 16px;border:1px solid #ff3540;border-radius:8px;color:#fff;font-weight:700;text-decoration:none;background:#123b60}
+.feedback-link:hover{background:#d9343a;color:#fff}
+@media(max-width:520px){.feedback-link{margin:12px 0 0;display:flex;width:max-content;max-width:100%}}
