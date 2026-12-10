@@ -44,3 +44,32 @@ $("#clearCart").onclick=()=>{cart={};saveCart();renderCart()};
 $("#order").onsubmit=async e=>{e.preventDefault();const text=requestText();try{await navigator.clipboard.writeText(text);alert("Заявка скопирована. Теперь её можно отправить менеджеру удобным способом.")}catch{const area=document.createElement("textarea");area.value=text;document.body.appendChild(area);area.select();document.execCommand("copy");area.remove();alert("Текст заявки подготовлен. Если копирование не сработало, попробуйте ещё раз.")}};
 $("#lead").onsubmit=async e=>{e.preventDefault();const f=e.currentTarget;const msg="ЗАЯВКА — ГРАДУС БИЗНЕСА\nИмя: "+f.querySelector('input[placeholder="Ваше имя"]').value+"\nТелефон: "+f.querySelector('input[placeholder="Телефон"]').value+"\nКомментарий: "+f.querySelector("textarea").value;try{await navigator.clipboard.writeText(msg);alert("Заявка скопирована. Её можно отправить менеджеру.")}catch{alert("Не удалось скопировать. Попробуйте другой браузер.")}};
 updateCount();draw();
+
+/* Client feedback directly on the website */
+const MAX_FEEDBACK_URL="https://max.ru/u/f9LHodD0cOIxkhYlsIOo6ZWWG740hX13s0Nm10WVow3BKWpUriJWQ7-fffE";
+const feedbackModal=document.querySelector("#feedbackModal");
+const feedbackContext=document.querySelector("#feedbackContext");
+const feedbackText=document.querySelector("#feedbackText");
+const feedbackFiles=document.querySelector("#feedbackFiles");
+const feedbackStatus=document.querySelector("#feedbackStatus");
+let feedbackArea="Общее замечание по сайту";
+function openFeedback(area){feedbackArea=area||"Общее замечание по сайту";feedbackContext.textContent=feedbackArea;feedbackText.value="";feedbackFiles.value="";document.querySelector("#feedbackFileNames").textContent="Изображения не выбраны";feedbackStatus.textContent="";feedbackModal.classList.add("show");feedbackModal.setAttribute("aria-hidden","false");}
+function closeFeedback(){feedbackModal.classList.remove("show");feedbackModal.setAttribute("aria-hidden","true");}
+document.querySelectorAll("[data-feedback-area]").forEach(section=>{const button=document.createElement("button");button.type="button";button.className="feedback-section-button";button.textContent="Оставить замечание по этому разделу";button.dataset.feedbackOpen=section.dataset.feedbackArea;const heading=section.querySelector("h2")||section.querySelector("h1");if(heading)heading.insertAdjacentElement("afterend",button);else section.append(button);});
+document.querySelector("#feedbackFloat").addEventListener("click",()=>openFeedback("Общее замечание по сайту"));
+document.addEventListener("click",e=>{const b=e.target.closest("[data-feedback-open]");if(b)openFeedback(b.dataset.feedbackOpen);});
+document.querySelector("#feedbackClose").addEventListener("click",closeFeedback);
+document.querySelector("#feedbackCancel").addEventListener("click",closeFeedback);
+feedbackModal.addEventListener("click",e=>{if(e.target===feedbackModal)closeFeedback();});
+feedbackFiles.addEventListener("change",()=>{const files=Array.from(feedbackFiles.files||[]).filter(f=>f.type.startsWith("image/"));document.querySelector("#feedbackFileNames").textContent=files.length?"Выбрано изображений: "+files.length:"Изображения не выбраны";});
+document.querySelector("#feedbackSend").addEventListener("click",async()=>{
+ const files=Array.from(feedbackFiles.files||[]).filter(f=>f.type.startsWith("image/"));
+ const message="ГРАДУС БИЗНЕСА — замечание с сайта\nРаздел: "+feedbackArea+"\nСтраница: "+location.href+"\n\nЗамечание:\n"+(feedbackText.value.trim()||"Текст не добавлен");
+ if(!feedbackText.value.trim()&&!files.length){feedbackStatus.textContent="Напишите замечание или прикрепите изображение.";return;}
+ try{
+  if(navigator.share&&files.length&&navigator.canShare&&navigator.canShare({files})){await navigator.share({title:"Замечание — ГРАДУС БИЗНЕСА",text:message,files});feedbackStatus.textContent="Выберите MAX в меню отправки и подтвердите отправку.";return;}
+  if(navigator.share&&!files.length){await navigator.share({title:"Замечание — ГРАДУС БИЗНЕСА",text:message});feedbackStatus.textContent="Выберите MAX и подтвердите отправку.";return;}
+ }catch(err){if(err&&err.name==="AbortError")return;}
+ try{await navigator.clipboard.writeText(message);feedbackStatus.textContent=files.length?"Текст скопирован. Откройте MAX и прикрепите изображения вручную.":"Текст скопирован. Откройте MAX и вставьте его в чат.";window.open(MAX_FEEDBACK_URL,"_blank","noopener");}
+ catch(err){feedbackStatus.textContent="Скопируйте текст вручную: "+message;window.open(MAX_FEEDBACK_URL,"_blank","noopener");}
+});
