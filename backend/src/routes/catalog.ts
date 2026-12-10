@@ -31,9 +31,9 @@ catalogRouter.get("/products", async (req, res, next) => {
     const values: unknown[] = [];
     const conditions = ["p.is_published = TRUE", "p.deleted_at IS NULL"];
     if (q) {
-      values.push(`%${q.replace(/[\\%_]/g, "\\$&")}%`);
+      values.push(`%${q}%`);
       const idx = values.length;
-      conditions.push(`(p.name ILIKE ${idx} OR p.article ILIKE ${idx})`);
+      conditions.push(`(p.name ILIKE $${idx} OR p.article ILIKE $${idx})`);
     }
     if (category) {
       values.push(category);
