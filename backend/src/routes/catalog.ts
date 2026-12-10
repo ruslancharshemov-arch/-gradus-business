@@ -33,7 +33,7 @@ catalogRouter.get("/products", async (req, res, next) => {
     if (q) {
       values.push(`%${q.replace(/[\\%_]/g, "\\$&")}%`);
       const idx = values.length;
-      conditions.push(`(p.name ILIKE $${idx} ESCAPE '\\\\' OR p.article ILIKE $${idx} ESCAPE '\\\\')`);
+      conditions.push(`(p.name ILIKE ${idx} OR p.article ILIKE ${idx})`);
     }
     if (category) {
       values.push(category);
