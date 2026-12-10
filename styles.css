@@ -21,3 +21,13 @@ nav .wrap{justify-content:space-between}
 .art img{display:block;width:100%;height:auto;max-height:390px;object-fit:contain;filter:drop-shadow(0 18px 28px #0007)}
 @media(max-width:800px){.brand{min-width:0;flex-basis:100%;max-width:390px}.brand img{max-height:95px}.head{background:#071a30}.art{min-height:0}}
 @media(max-width:520px){.brand{max-width:330px}.brand img{max-height:82px}.head{gap:12px}.heroGrid{gap:20px}}
+
+/* Cart interaction improvements */
+.cartActions{display:flex;justify-content:space-between;align-items:center;gap:12px;margin:12px 0 18px}
+.cartActions button,.qty button{border:1px solid #d5dde4;background:#f4f7f9;color:#173b5b;border-radius:4px;padding:8px 12px;cursor:pointer}
+.cartLine{display:flex;justify-content:space-between;align-items:center;gap:14px;padding:13px 0;border-bottom:1px solid #e2e7eb}
+.cartLine>div:first-child{display:grid;gap:5px}
+.cartLine small{color:#73808b}
+.qty{display:flex;align-items:center;gap:8px;white-space:nowrap}
+.qty .remove{color:#c62832;border-color:#efc5c8;font-size:18px}
+@media(max-width:480px){.cartLine{align-items:flex-start;flex-direction:column}.qty{align-self:flex-end}}
