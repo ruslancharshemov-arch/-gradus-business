@@ -31,3 +31,8 @@ nav .wrap{justify-content:space-between}
 .qty{display:flex;align-items:center;gap:8px;white-space:nowrap}
 .qty .remove{color:#c62832;border-color:#efc5c8;font-size:18px}
 @media(max-width:480px){.cartLine{align-items:flex-start;flex-direction:column}.qty{align-self:flex-end}}
+
+
+/* Customer review and demo catalog note */
+.catalog-note{margin:10px 0 22px;padding:12px 15px;background:#fff7e8;border-left:3px solid #d83b3b;color:#6d542c;font-size:14px;line-height:1.5}
+nav a:last-child{color:#fff;font-weight:bold;border-bottom:2px solid #ff3540}
